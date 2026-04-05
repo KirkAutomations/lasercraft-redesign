@@ -119,19 +119,6 @@ background:transparent;backdrop-filter:blur(0px);transition:all 0.4s}
 .btn .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,0.3);transform:scale(0);animation:ripple 0.6s linear}
 @keyframes ripple{to{transform:scale(4);opacity:0}}
 
-/* ========== IGNITE BUTTON ========== */
-.btn-ignite{background:linear-gradient(135deg,#ff4500,#ff8c00,#ffaa00);color:#fff;font-family:'Orbitron',sans-serif;font-weight:700;letter-spacing:3px;padding:16px 40px;font-size:1rem;box-shadow:0 0 30px rgba(255,69,0,0.4);border:none;position:relative;overflow:hidden}
-.btn-ignite::before{content:'';position:absolute;inset:-2px;background:linear-gradient(45deg,#ff4500,#ff8c00,#ffaa00,#ff4500);background-size:400%;z-index:-1;border-radius:10px;animation:igniteGlow 2s linear infinite;opacity:0;transition:opacity 0.3s}
-.btn-ignite:hover::before{opacity:1}
-.btn-ignite:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 0 50px rgba(255,69,0,0.6)}
-.btn-ignite.active{animation:igniteShake 0.5s ease}
-@keyframes igniteGlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-@keyframes igniteShake{0%,100%{transform:translateX(0)}10%,30%,50%,70%,90%{transform:translateX(-3px)}20%,40%,60%,80%{transform:translateX(3px)}}
-
-/* ========== SPARK BURST (ignite effect) ========== */
-.spark{position:fixed;width:4px;height:4px;border-radius:50%;pointer-events:none;z-index:9998;animation:sparkFly 1.2s ease-out forwards}
-@keyframes sparkFly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(0)}}
-
 /* ========== STATS BAR ========== */
 .stats{background:var(--bg-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:60px 24px;position:relative;z-index:2}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;max-width:1100px;margin:0 auto}
@@ -227,7 +214,7 @@ background:transparent;backdrop-filter:blur(0px);transition:all 0.4s}
 .footer-bottom p{color:var(--text-muted);font-size:0.78rem}
 .footer-bottom a{color:var(--accent)}
 
-/* ========== THEME SWITCHER ========== */
+/* ========== THEME SWITCHER (right rail) ========== */
 .theme-switcher{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:1001;display:flex;flex-direction:column;align-items:center;gap:10px}
 .theme-label{writing-mode:vertical-rl;font-size:0.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px}
 .theme-dot{width:16px;height:16px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all 0.3s;position:relative}
@@ -237,6 +224,71 @@ background:transparent;backdrop-filter:blur(0px);transition:all 0.4s}
 .theme-dot[data-theme="forge"]{background:linear-gradient(135deg,#e8820c,#ff6b00)}
 .theme-dot[data-theme="steel"]{background:linear-gradient(135deg,#3d8bfd,#1e5bcc)}
 .theme-dot[data-theme="laser"]{background:linear-gradient(135deg,#e53935,#b71c1c)}
+
+/* ========== COPY/VOICE SWITCHER (left rail) ========== */
+.copy-switcher{position:fixed;left:20px;top:50%;transform:translateY(-50%);z-index:1001;display:flex;flex-direction:column;align-items:center;gap:10px;background:rgba(0,0,0,0.25);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:24px;padding:14px 8px;border:1px solid rgba(255,255,255,0.08)}
+.voice-label{writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:3px;color:rgba(255,255,255,0.5);margin-bottom:6px}
+.copy-dot{width:30px;height:30px;border-radius:50%;cursor:pointer;border:2px solid rgba(255,255,255,0.2);transition:all 0.3s;position:relative;display:flex;align-items:center;justify-content:center}
+.copy-dot:hover{transform:scale(1.15)}
+.copy-dot.active{border-color:#fff;box-shadow:0 0 10px rgba(255,255,255,0.2)}
+.copy-letter{color:#fff;font-size:0.7rem;font-weight:700;pointer-events:none}
+.copy-tooltip{position:absolute;left:42px;background:rgba(0,0,0,0.85);color:#fff;padding:4px 10px;border-radius:6px;font-size:0.7rem;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.copy-dot:hover .copy-tooltip{opacity:1}
+
+/* Copy swap animation */
+.copy-swap{transition:opacity 0.3s ease}
+.copy-swap.fading{opacity:0}
+
+/* ========== IGNITE TOGGLE (bottom right) ========== */
+.ignite-toggle{position:fixed;bottom:24px;right:20px;z-index:1001;display:flex;align-items:center;gap:8px}
+.ignite-toggle-label{writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:3px;color:rgba(255,255,255,0.4);transition:color 0.5s}
+.ignite-toggle-btn{width:48px;height:48px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;background:rgba(20,15,10,0.6);border:2px solid rgba(var(--particle-color),0.3);color:rgba(var(--particle-color),0.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:all 0.5s ease;box-shadow:0 0 15px rgba(var(--particle-color),0.1)}
+.ignite-toggle-btn:hover{transform:scale(1.1);box-shadow:0 0 25px rgba(var(--particle-color),0.3);border-color:rgba(var(--particle-color),0.5);color:rgba(var(--particle-color),0.8)}
+.ignite-toggle.active .ignite-toggle-btn{background:rgba(var(--particle-color),0.2);border-color:var(--accent);color:var(--accent);box-shadow:0 0 30px rgba(var(--particle-color),0.5),0 0 60px rgba(var(--particle-color),0.2);animation:igniteBtnPulse 2s ease-in-out infinite}
+.ignite-toggle.active .ignite-toggle-label{color:var(--accent)}
+@keyframes igniteBtnPulse{0%,100%{box-shadow:0 0 30px rgba(var(--particle-color),0.5),0 0 60px rgba(var(--particle-color),0.2)}50%{box-shadow:0 0 40px rgba(var(--particle-color),0.7),0 0 80px rgba(var(--particle-color),0.3)}}
+
+/* ========== IGNITE MODE EFFECTS ========== */
+/* Headings glow pulse */
+.ignite-active h1,.ignite-active h2,.ignite-active h3,.ignite-active h4{animation:igniteTextPulse 3s ease-in-out infinite}
+@keyframes igniteTextPulse{0%,100%{text-shadow:0 0 0 transparent}50%{text-shadow:0 0 12px rgba(var(--particle-color),0.5),0 0 24px rgba(var(--particle-color),0.3)}}
+
+/* Card hover ascension */
+.ignite-active .cap-card:hover,.ignite-active .contact-form:hover{transform:perspective(800px) translateY(-15px) scale(1.02)!important;box-shadow:0 20px 60px rgba(var(--particle-color),0.25),0 0 30px rgba(var(--particle-color),0.15)!important}
+.ignite-active .cap-card,.ignite-active .contact-form{position:relative}
+.ignite-active .cap-card::after{content:'';position:absolute;bottom:-10px;left:10%;width:80%;height:20px;background:radial-gradient(ellipse,rgba(var(--particle-color),0.3),transparent);border-radius:50%;opacity:0;transition:opacity 0.4s;pointer-events:none}
+.ignite-active .cap-card:hover::after{opacity:1}
+
+/* Button shimmer sweep */
+.ignite-active .btn{animation:igniteBtnScale 2s ease-in-out infinite;position:relative;overflow:hidden}
+@keyframes igniteBtnScale{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.ignite-active .btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(var(--particle-color),0.3),transparent);animation:igniteShimmerSweep 2.5s ease-in-out infinite;pointer-events:none}
+@keyframes igniteShimmerSweep{0%{left:-100%}100%{left:100%}}
+
+/* Section dividers - light rays */
+.ignite-active .section{position:relative}
+.ignite-active .section::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(var(--particle-color),0.6),transparent);animation:igniteSectionPulse 3s ease-in-out infinite;pointer-events:none;z-index:1}
+@keyframes igniteSectionPulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* Hero overlay intensified */
+.ignite-active .hero-overlay{background:linear-gradient(135deg,var(--hero-overlay),rgba(var(--particle-color),0.12))!important}
+.ignite-active .hero-title .shimmer{animation:shimmer 1.5s ease-in-out infinite!important}
+
+/* Scroll progress glow */
+.ignite-active #scroll-progress{box-shadow:0 0 10px rgba(var(--particle-color),0.6),0 0 20px rgba(var(--particle-color),0.3)}
+
+/* Service images glow on hover */
+.ignite-active .service-images img:hover{box-shadow:0 0 20px rgba(var(--particle-color),0.4);transform:scale(1.08)}
+
+/* ISO badge pulse */
+.ignite-active .iso-badge{animation:igniteBadgePulse 2s ease-in-out infinite}
+@keyframes igniteBadgePulse{0%,100%{box-shadow:0 10px 40px rgba(var(--particle-color),0.15)}50%{box-shadow:0 10px 40px rgba(var(--particle-color),0.4),0 0 60px rgba(var(--particle-color),0.2)}}
+
+/* Spark burst animation on toggle */
+.spark{position:fixed;width:4px;height:4px;border-radius:50%;pointer-events:none;z-index:9998;animation:sparkFly 1.2s ease-out forwards}
+@keyframes sparkFly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(0)}}
+.ignite-flash{position:fixed;inset:0;z-index:9997;pointer-events:none;background:radial-gradient(circle at center,rgba(var(--particle-color),0.3),transparent 70%);opacity:0;animation:igniteFlash 0.8s ease forwards}
+@keyframes igniteFlash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
 
 /* ========== SCROLL REVEAL ========== */
 .reveal{opacity:0;transform:translateY(30px);transition:opacity 0.8s ease,transform 0.8s ease}
@@ -260,6 +312,9 @@ background:transparent;backdrop-filter:blur(0px);transition:all 0.4s}
   .form-row{grid-template-columns:1fr}
   .hero-title{letter-spacing:2px}
   .theme-switcher{right:12px}
+  .copy-switcher{left:12px;padding:10px 6px}
+  .copy-dot{width:24px;height:24px}
+  .copy-letter{font-size:0.6rem}
 }
 @media(max-width:480px){
   .section{padding:60px 16px}
@@ -269,21 +324,19 @@ background:transparent;backdrop-filter:blur(0px);transition:all 0.4s}
   .stats-grid{grid-template-columns:1fr 1fr}
   .iso-badge{flex-direction:column;text-align:center;padding:24px}
   .iso-badge-text{text-align:center}
+  .ignite-toggle{bottom:16px;right:12px}
+  .ignite-toggle-btn{width:40px;height:40px}
 }
 
 /* ========== PRINT ========== */
 @media print{
-  .nav,.theme-switcher,#particles,#cursor-glow,#scroll-progress,#loader,.hamburger,.mobile-menu,.btn-ignite{display:none!important}
+  .nav,.theme-switcher,.copy-switcher,.ignite-toggle,#particles,#cursor-glow,#scroll-progress,#loader,.hamburger,.mobile-menu{display:none!important}
   body{background:#fff;color:#000}
   .hero{min-height:auto;padding:40px}
   .hero-overlay{display:none}
   .section{padding:30px 0}
   .cap-card,.contact-form{border:1px solid #ccc;box-shadow:none}
 }
-
-/* ========== IGNITE MODE OVERLAY ========== */
-.ignite-flash{position:fixed;inset:0;z-index:9997;pointer-events:none;background:radial-gradient(circle at center,rgba(var(--particle-color),0.3),transparent 70%);opacity:0;animation:igniteFlash 0.8s ease forwards}
-@keyframes igniteFlash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
 </style>
 
 <script type="application/ld+json">
@@ -333,10 +386,10 @@ background:transparent;backdrop-filter:blur(0px);transition:all 0.4s}
 <nav class="nav" role="navigation" aria-label="Main navigation">
   <div class="nav-logo">LASER<span>CRAFT</span></div>
   <div class="nav-links">
-    <a href="#capabilities">Capabilities</a>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#contact">Contact</a>
+    <a href="#capabilities"><span class="copy-swap" data-key="nav-cap">Capabilities</span></a>
+    <a href="#about"><span class="copy-swap" data-key="nav-about">About</span></a>
+    <a href="#services"><span class="copy-swap" data-key="nav-services">Services</span></a>
+    <a href="#contact"><span class="copy-swap" data-key="nav-contact">Contact</span></a>
   </div>
   <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
     <span></span><span></span><span></span>
@@ -345,18 +398,47 @@ background:transparent;backdrop-filter:blur(0px);transition:all 0.4s}
 
 <!-- Mobile Menu -->
 <div class="mobile-menu" role="dialog" aria-label="Mobile navigation">
-  <a href="#capabilities">Capabilities</a>
-  <a href="#about">About</a>
-  <a href="#services">Services</a>
-  <a href="#contact">Contact</a>
+  <a href="#capabilities"><span class="copy-swap" data-key="nav-cap">Capabilities</span></a>
+  <a href="#about"><span class="copy-swap" data-key="nav-about">About</span></a>
+  <a href="#services"><span class="copy-swap" data-key="nav-services">Services</span></a>
+  <a href="#contact"><span class="copy-swap" data-key="nav-contact">Contact</span></a>
 </div>
 
-<!-- Theme Switcher -->
+<!-- Theme Switcher (right rail) -->
 <div class="theme-switcher" role="radiogroup" aria-label="Theme selector">
   <span class="theme-label">Theme</span>
   <div class="theme-dot active" data-theme="forge" data-name="Forge" role="radio" aria-checked="true" tabindex="0" aria-label="Forge theme"></div>
   <div class="theme-dot" data-theme="steel" data-name="Steel" role="radio" aria-checked="false" tabindex="0" aria-label="Steel theme"></div>
   <div class="theme-dot" data-theme="laser" data-name="Laser" role="radio" aria-checked="false" tabindex="0" aria-label="Laser theme"></div>
+</div>
+
+<!-- Copy/Voice Switcher (left rail) -->
+<div class="copy-switcher" role="radiogroup" aria-label="Copy voice selector">
+  <span class="voice-label" aria-hidden="true">Voice</span>
+  <div class="copy-dot active" data-voice="industrial" role="radio" aria-checked="true" aria-label="Industrial voice" style="background:linear-gradient(135deg,#e8820c,#ff6b00)">
+    <span class="copy-letter">I</span>
+    <span class="copy-tooltip">Industrial</span>
+  </div>
+  <div class="copy-dot" data-voice="premium" role="radio" aria-checked="false" aria-label="Premium voice" style="background:linear-gradient(135deg,#c9a84c,#f0d78c)">
+    <span class="copy-letter">P</span>
+    <span class="copy-tooltip">Premium</span>
+  </div>
+  <div class="copy-dot" data-voice="conversational" role="radio" aria-checked="false" aria-label="Conversational voice" style="background:linear-gradient(135deg,#2e7d32,#4caf50)">
+    <span class="copy-letter">C</span>
+    <span class="copy-tooltip">Conversational</span>
+  </div>
+  <div class="copy-dot" data-voice="technical" role="radio" aria-checked="false" aria-label="Technical voice" style="background:linear-gradient(135deg,#1565c0,#42a5f5)">
+    <span class="copy-letter">T</span>
+    <span class="copy-tooltip">Technical</span>
+  </div>
+</div>
+
+<!-- IGNITE Toggle (bottom right) -->
+<div class="ignite-toggle" role="switch" aria-checked="false" aria-label="Toggle Ignite Mode" tabindex="0">
+  <div class="ignite-toggle-label">IGNITE</div>
+  <div class="ignite-toggle-btn">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c0 6-8 8-8 14a8 8 0 0016 0c0-6-8-8-8-14z"/></svg>
+  </div>
 </div>
 
 <!-- Hero -->
@@ -366,14 +448,10 @@ background:transparent;backdrop-filter:blur(0px);transition:all 0.4s}
   <div class="hero-content">
     <div class="hero-badge">ISO 9001 Certified &bull; Since 1995</div>
     <h1 class="hero-title">LASER<span class="shimmer">CRAFT</span></h1>
-    <p class="hero-subtitle">Precision metal fabrication, laser cutting, CNC machining &amp; robotic welding from Orion Township, Michigan.</p>
+    <p class="hero-subtitle"><span class="copy-swap" data-key="hero-sub">Precision metal fabrication, laser cutting, CNC machining &amp; robotic welding from Orion Township, Michigan.</span></p>
     <div class="hero-actions">
-      <button class="btn btn-ignite" id="igniteBtn" aria-label="Ignite visual effects">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c0 6-8 8-8 14a8 8 0 0016 0c0-6-8-8-8-14z"/></svg>
-        IGNITE
-      </button>
-      <a href="#contact" class="btn btn-primary">Request a Quote</a>
-      <a href="#capabilities" class="btn btn-outline">Our Capabilities</a>
+      <a href="#contact" class="btn btn-primary"><span class="copy-swap" data-key="hero-cta">Request a Quote</span></a>
+      <a href="#capabilities" class="btn btn-outline"><span class="copy-swap" data-key="hero-cta2">Our Capabilities</span></a>
     </div>
   </div>
 </section>
@@ -386,19 +464,19 @@ background:transparent;backdrop-filter:blur(0px);transition:all 0.4s}
   <div class="stats-grid">
     <div class="stat-item reveal">
       <div class="stat-number" data-target="30" data-suffix="+">0</div>
-      <div class="stat-label">Years of Excellence</div>
+      <div class="stat-label"><span class="copy-swap" data-key="stat-years">Years of Excellence</span></div>
     </div>
     <div class="stat-item reveal reveal-delay-1">
       <div class="stat-number" data-target="600" data-suffix="T">0</div>
-      <div class="stat-label">Max Press Capacity</div>
+      <div class="stat-label"><span class="copy-swap" data-key="stat-press">Max Press Capacity</span></div>
     </div>
     <div class="stat-item reveal reveal-delay-2">
       <div class="stat-number" data-target="3">0</div>
-      <div class="stat-label">CNC Laser Systems</div>
+      <div class="stat-label"><span class="copy-swap" data-key="stat-laser">CNC Laser Systems</span></div>
     </div>
     <div class="stat-item reveal reveal-delay-3">
       <div class="stat-number" data-target="5" data-suffix="">0</div>
-      <div class="stat-label">Axis Cutting Capability</div>
+      <div class="stat-label"><span class="copy-swap" data-key="stat-axis">Axis Cutting Capability</span></div>
     </div>
   </div>
 </section>
@@ -407,38 +485,38 @@ background:transparent;backdrop-filter:blur(0px);transition:all 0.4s}
 <section class="section" id="capabilities">
   <div class="container">
     <div class="section-header reveal">
-      <div class="section-label">What We Do</div>
-      <h2 class="section-title">Core Capabilities</h2>
-      <p class="section-subtitle">Full-service metal fabrication under one roof &mdash; from raw material to finished assembly.</p>
+      <div class="section-label"><span class="copy-swap" data-key="cap-label">What We Do</span></div>
+      <h2 class="section-title"><span class="copy-swap" data-key="cap-title">Core Capabilities</span></h2>
+      <p class="section-subtitle"><span class="copy-swap" data-key="cap-sub">Full-service metal fabrication under one roof &mdash; from raw material to finished assembly.</span></p>
     </div>
     <div class="capabilities-grid">
       <div class="cap-card reveal">
         <div class="cap-icon">
           <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
         </div>
-        <h3>Parts &amp; Metal Forming</h3>
-        <p>High-strength steel and aluminum forming with presses ranging from 20 to 600 tons. CNC press brake capability for precision bends on every run.</p>
+        <h3><span class="copy-swap" data-key="cap1-title">Parts &amp; Metal Forming</span></h3>
+        <p><span class="copy-swap" data-key="cap1-text">High-strength steel and aluminum forming with presses ranging from 20 to 600 tons. CNC press brake capability for precision bends on every run.</span></p>
       </div>
       <div class="cap-card reveal reveal-delay-1">
         <div class="cap-icon">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/></svg>
         </div>
-        <h3>CNC Machining &amp; Laser Cutting</h3>
-        <p>Three CNC laser machines &mdash; two 5-axis and one 3-axis &mdash; cutting dies from steel, aluminum, and Kirksite with surgical precision.</p>
+        <h3><span class="copy-swap" data-key="cap2-title">CNC Machining &amp; Laser Cutting</span></h3>
+        <p><span class="copy-swap" data-key="cap2-text">Three CNC laser machines &mdash; two 5-axis and one 3-axis &mdash; cutting dies from steel, aluminum, and Kirksite with surgical precision.</span></p>
       </div>
       <div class="cap-card reveal reveal-delay-2">
         <div class="cap-icon">
           <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
         </div>
-        <h3>CAD / CMM / Inspection</h3>
-        <p>Full digital design and quality inspection. CATIA V5, Unigraphics, AutoCAD, and Mastercam &mdash; we recover data in any format and verify every dimension.</p>
+        <h3><span class="copy-swap" data-key="cap3-title">CAD / CMM / Inspection</span></h3>
+        <p><span class="copy-swap" data-key="cap3-text">Full digital design and quality inspection. CATIA V5, Unigraphics, AutoCAD, and Mastercam &mdash; we recover data in any format and verify every dimension.</span></p>
       </div>
       <div class="cap-card reveal reveal-delay-3">
         <div class="cap-icon">
           <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
         </div>
-        <h3>Robotic Welding &amp; Assembly</h3>
-        <p>Robotic welding for seats and frame parts, nut and stud installation. Every assembly passes through inspection to meet customer specifications.</p>
+        <h3><span class="copy-swap" data-key="cap4-title">Robotic Welding &amp; Assembly</span></h3>
+        <p><span class="copy-swap" data-key="cap4-text">Robotic welding for seats and frame parts, nut and stud installation. Every assembly passes through inspection to meet customer specifications.</span></p>
       </div>
     </div>
   </div>
@@ -452,10 +530,10 @@ background:transparent;backdrop-filter:blur(0px);transition:all 0.4s}
         <img src="http://lasercraft.us/images/Building-800x600.JPG" alt="Laser Craft facility in Orion Township, Michigan" loading="lazy">
       </div>
       <div class="about-text reveal reveal-delay-1">
-        <div class="section-label">Our Story</div>
-        <h3>Built on Three Decades of Precision</h3>
-        <p>Founded in 1995, Laser Craft has grown from a focused operation into a full-service metal fabrication partner. Located in Orion Township, Michigan, we serve automotive, industrial, and commercial clients who demand quality without compromise.</p>
-        <p>Our commitment to customer satisfaction drives everything &mdash; from the first CAD drawing to the final inspection. Whether it&rsquo;s a single prototype or a production run, every part gets the same attention to detail.</p>
+        <div class="section-label"><span class="copy-swap" data-key="about-label">Our Story</span></div>
+        <h3><span class="copy-swap" data-key="about-title">Built on Three Decades of Precision</span></h3>
+        <p><span class="copy-swap" data-key="about-p1">Founded in 1995, Laser Craft has grown from a focused operation into a full-service metal fabrication partner. Located in Orion Township, Michigan, we serve automotive, industrial, and commercial clients who demand quality without compromise.</span></p>
+        <p><span class="copy-swap" data-key="about-p2">Our commitment to customer satisfaction drives everything &mdash; from the first CAD drawing to the final inspection. Whether it&rsquo;s a single prototype or a production run, every part gets the same attention to detail.</span></p>
         <div class="about-badges">
           <div class="about-badge">
             <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
@@ -479,9 +557,9 @@ background:transparent;backdrop-filter:blur(0px);transition:all 0.4s}
 <section class="section" id="services">
   <div class="container">
     <div class="section-header reveal">
-      <div class="section-label">In Detail</div>
-      <h2 class="section-title">Our Services</h2>
-      <p class="section-subtitle">A closer look at what Laser Craft brings to every project.</p>
+      <div class="section-label"><span class="copy-swap" data-key="svc-label">In Detail</span></div>
+      <h2 class="section-title"><span class="copy-swap" data-key="svc-title">Our Services</span></h2>
+      <p class="section-subtitle"><span class="copy-swap" data-key="svc-sub">A closer look at what Laser Craft brings to every project.</span></p>
     </div>
 
     <!-- Parts / Metal Forming -->
@@ -492,23 +570,14 @@ background:transparent;backdrop-filter:blur(0px);transition:all 0.4s}
         <img src="http://lasercraft.us/images/1-28-09_007.jpg" alt="Metal forming operations" loading="lazy">
       </div>
       <div class="service-info">
-        <div class="service-tag">Service 01</div>
-        <h3>Parts &amp; Metal Forming</h3>
-        <p>Laser Craft forms parts from various types of steel and aluminum &mdash; high strength or low. Our presses range from 20 tons to 600 tons, with full CNC press brake capability.</p>
-        <p>Whether you have one piece or a low-volume production run, we look after every detail to ensure a quality part the first time, every time.</p>
+        <div class="service-tag"><span class="copy-swap" data-key="svc1-tag">Service 01</span></div>
+        <h3><span class="copy-swap" data-key="svc1-title">Parts &amp; Metal Forming</span></h3>
+        <p><span class="copy-swap" data-key="svc1-p1">Laser Craft forms parts from various types of steel and aluminum &mdash; high strength or low. Our presses range from 20 tons to 600 tons, with full CNC press brake capability.</span></p>
+        <p><span class="copy-swap" data-key="svc1-p2">Whether you have one piece or a low-volume production run, we look after every detail to ensure a quality part the first time, every time.</span></p>
         <div class="service-specs">
-          <div class="service-spec">
-            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>20-ton to 600-ton press range</span>
-          </div>
-          <div class="service-spec">
-            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>CNC press brake capability</span>
-          </div>
-          <div class="service-spec">
-            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Steel &amp; aluminum forming</span>
-          </div>
+          <div class="service-spec"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="copy-swap" data-key="svc1-spec1">20-ton to 600-ton press range</span></div>
+          <div class="service-spec"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="copy-swap" data-key="svc1-spec2">CNC press brake capability</span></div>
+          <div class="service-spec"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="copy-swap" data-key="svc1-spec3">Steel &amp; aluminum forming</span></div>
         </div>
       </div>
     </div>
@@ -521,22 +590,13 @@ background:transparent;backdrop-filter:blur(0px);transition:all 0.4s}
         <img src="http://lasercraft.us/images/CNC_Machining.jpg" alt="CNC machining" loading="lazy">
       </div>
       <div class="service-info">
-        <div class="service-tag">Service 02</div>
-        <h3>CNC Machining &amp; Laser Cutting</h3>
-        <p>Our laser department runs three CNC laser machines &mdash; two 5-axis and one 3-axis cutting system. We cut dies from steel, aluminum, and Kirksite material with tolerances that don&rsquo;t leave room for doubt.</p>
+        <div class="service-tag"><span class="copy-swap" data-key="svc2-tag">Service 02</span></div>
+        <h3><span class="copy-swap" data-key="svc2-title">CNC Machining &amp; Laser Cutting</span></h3>
+        <p><span class="copy-swap" data-key="svc2-p1">Our laser department runs three CNC laser machines &mdash; two 5-axis and one 3-axis cutting system. We cut dies from steel, aluminum, and Kirksite material with tolerances that don&rsquo;t leave room for doubt.</span></p>
         <div class="service-specs">
-          <div class="service-spec">
-            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Three CNC laser machines</span>
-          </div>
-          <div class="service-spec">
-            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>5-axis &amp; 3-axis cutting</span>
-          </div>
-          <div class="service-spec">
-            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Steel, aluminum &amp; Kirksite</span>
-          </div>
+          <div class="service-spec"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="copy-swap" data-key="svc2-spec1">Three CNC laser machines</span></div>
+          <div class="service-spec"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="copy-swap" data-key="svc2-spec2">5-axis &amp; 3-axis cutting</span></div>
+          <div class="service-spec"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="copy-swap" data-key="svc2-spec3">Steel, aluminum &amp; Kirksite</span></div>
         </div>
       </div>
     </div>
@@ -549,22 +609,13 @@ background:transparent;backdrop-filter:blur(0px);transition:all 0.4s}
         <img src="http://lasercraft.us/images/100_0215.JPG" alt="Inspection process" loading="lazy">
       </div>
       <div class="service-info">
-        <div class="service-tag">Service 03</div>
-        <h3>CAD / CMM / Inspection</h3>
-        <p>We have the tools to bring your design to life. Whether it&rsquo;s a fixture, stamped part, or assembly, our CAD department and inspection team deliver. We recover data in virtually any format.</p>
+        <div class="service-tag"><span class="copy-swap" data-key="svc3-tag">Service 03</span></div>
+        <h3><span class="copy-swap" data-key="svc3-title">CAD / CMM / Inspection</span></h3>
+        <p><span class="copy-swap" data-key="svc3-p1">We have the tools to bring your design to life. Whether it&rsquo;s a fixture, stamped part, or assembly, our CAD department and inspection team deliver. We recover data in virtually any format.</span></p>
         <div class="service-specs">
-          <div class="service-spec">
-            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>CATIA V5 &amp; Unigraphics</span>
-          </div>
-          <div class="service-spec">
-            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>AutoCAD &amp; Mastercam</span>
-          </div>
-          <div class="service-spec">
-            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Full CMM dimensional inspection</span>
-          </div>
+          <div class="service-spec"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="copy-swap" data-key="svc3-spec1">CATIA V5 &amp; Unigraphics</span></div>
+          <div class="service-spec"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="copy-swap" data-key="svc3-spec2">AutoCAD &amp; Mastercam</span></div>
+          <div class="service-spec"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="copy-swap" data-key="svc3-spec3">Full CMM dimensional inspection</span></div>
         </div>
       </div>
     </div>
@@ -577,22 +628,13 @@ background:transparent;backdrop-filter:blur(0px);transition:all 0.4s}
         <img src="http://lasercraft.us/images/Parts_02.jpg" alt="Finished parts" loading="lazy">
       </div>
       <div class="service-info">
-        <div class="service-tag">Service 04</div>
-        <h3>Robotic Welding &amp; Assembly</h3>
-        <p>Laser Craft doesn&rsquo;t just stamp and cut &mdash; we assemble. Robotic welding handles seats and frame parts, plus nut and stud installation. Every assembly goes through our inspection department to meet customer specifications.</p>
+        <div class="service-tag"><span class="copy-swap" data-key="svc4-tag">Service 04</span></div>
+        <h3><span class="copy-swap" data-key="svc4-title">Robotic Welding &amp; Assembly</span></h3>
+        <p><span class="copy-swap" data-key="svc4-p1">Laser Craft doesn&rsquo;t just stamp and cut &mdash; we assemble. Robotic welding handles seats and frame parts, plus nut and stud installation. Every assembly goes through our inspection department to meet customer specifications.</span></p>
         <div class="service-specs">
-          <div class="service-spec">
-            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Robotic MIG/TIG welding</span>
-          </div>
-          <div class="service-spec">
-            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Nut &amp; stud installation</span>
-          </div>
-          <div class="service-spec">
-            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>100% quality inspection</span>
-          </div>
+          <div class="service-spec"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="copy-swap" data-key="svc4-spec1">Robotic MIG/TIG welding</span></div>
+          <div class="service-spec"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="copy-swap" data-key="svc4-spec2">Nut &amp; stud installation</span></div>
+          <div class="service-spec"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span class="copy-swap" data-key="svc4-spec3">100% quality inspection</span></div>
         </div>
       </div>
     </div>
@@ -605,7 +647,7 @@ background:transparent;backdrop-filter:blur(0px);transition:all 0.4s}
     <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
     <div class="iso-badge-text">
       <h3>ISO 9001</h3>
-      <p>Latest Revision &mdash; Quality Management System Certified</p>
+      <p><span class="copy-swap" data-key="iso-text">Latest Revision &mdash; Quality Management System Certified</span></p>
     </div>
   </div>
 </div>
@@ -614,14 +656,14 @@ background:transparent;backdrop-filter:blur(0px);transition:all 0.4s}
 <section class="section section-dark" id="contact">
   <div class="container">
     <div class="section-header reveal">
-      <div class="section-label">Get in Touch</div>
-      <h2 class="section-title">Request a Quote</h2>
-      <p class="section-subtitle">Tell us about your project and we&rsquo;ll get back to you promptly.</p>
+      <div class="section-label"><span class="copy-swap" data-key="contact-label">Get in Touch</span></div>
+      <h2 class="section-title"><span class="copy-swap" data-key="contact-title">Request a Quote</span></h2>
+      <p class="section-subtitle"><span class="copy-swap" data-key="contact-sub">Tell us about your project and we&rsquo;ll get back to you promptly.</span></p>
     </div>
     <div class="contact-grid">
       <div class="contact-info reveal">
-        <h3>Let&rsquo;s Build Something</h3>
-        <p>Whether you need a single prototype or a full production run, Laser Craft has the equipment, experience, and commitment to quality to deliver. Reach out and let&rsquo;s discuss your project.</p>
+        <h3><span class="copy-swap" data-key="contact-h3">Let&rsquo;s Build Something</span></h3>
+        <p><span class="copy-swap" data-key="contact-p">Whether you need a single prototype or a full production run, Laser Craft has the equipment, experience, and commitment to quality to deliver. Reach out and let&rsquo;s discuss your project.</span></p>
         <div class="contact-details">
           <div class="contact-item">
             <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -679,7 +721,7 @@ background:transparent;backdrop-filter:blur(0px);transition:all 0.4s}
             <label for="message">Project Details</label>
             <textarea id="message" placeholder="Tell us about your project &mdash; materials, quantities, tolerances, timeline..."></textarea>
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%">Submit Quote Request</button>
+          <button type="submit" class="btn btn-primary" style="width:100%"><span class="copy-swap" data-key="form-submit">Submit Quote Request</span></button>
         </form>
       </div>
     </div>
@@ -693,7 +735,7 @@ background:transparent;backdrop-filter:blur(0px);transition:all 0.4s}
   <div class="footer-grid">
     <div class="footer-brand">
       <div class="footer-logo">LASER<span>CRAFT</span></div>
-      <p>Precision metal fabrication, laser cutting, CNC machining &amp; robotic welding from Orion Township, Michigan. ISO 9001 certified since 1995.</p>
+      <p><span class="copy-swap" data-key="footer-text">Precision metal fabrication, laser cutting, CNC machining &amp; robotic welding from Orion Township, Michigan. ISO 9001 certified since 1995.</span></p>
     </div>
     <div class="footer-col">
       <h4>Navigation</h4>
@@ -718,277 +760,477 @@ background:transparent;backdrop-filter:blur(0px);transition:all 0.4s}
 </footer>
 
 <script>
+/* ========== COPY VOICE DATABASE ========== */
+const copyDB = {
+  industrial: {
+    // Nav
+    'nav-cap':'Capabilities','nav-about':'About','nav-services':'Services','nav-contact':'Contact',
+    // Hero
+    'hero-sub':'Precision metal fabrication, laser cutting, CNC machining &amp; robotic welding from Orion Township, Michigan.',
+    'hero-cta':'Request a Quote','hero-cta2':'Our Capabilities',
+    // Stats
+    'stat-years':'Years of Excellence','stat-press':'Max Press Capacity','stat-laser':'CNC Laser Systems','stat-axis':'Axis Cutting Capability',
+    // Capabilities
+    'cap-label':'What We Do','cap-title':'Core Capabilities',
+    'cap-sub':'Full-service metal fabrication under one roof &mdash; from raw material to finished assembly.',
+    'cap1-title':'Parts &amp; Metal Forming',
+    'cap1-text':'High-strength steel and aluminum forming with presses ranging from 20 to 600 tons. CNC press brake capability for precision bends on every run.',
+    'cap2-title':'CNC Machining &amp; Laser Cutting',
+    'cap2-text':'Three CNC laser machines &mdash; two 5-axis and one 3-axis &mdash; cutting dies from steel, aluminum, and Kirksite with surgical precision.',
+    'cap3-title':'CAD / CMM / Inspection',
+    'cap3-text':'Full digital design and quality inspection. CATIA V5, Unigraphics, AutoCAD, and Mastercam &mdash; we recover data in any format and verify every dimension.',
+    'cap4-title':'Robotic Welding &amp; Assembly',
+    'cap4-text':'Robotic welding for seats and frame parts, nut and stud installation. Every assembly passes through inspection to meet customer specifications.',
+    // About
+    'about-label':'Our Story','about-title':'Built on Three Decades of Precision',
+    'about-p1':'Founded in 1995, Laser Craft has grown from a focused operation into a full-service metal fabrication partner. Located in Orion Township, Michigan, we serve automotive, industrial, and commercial clients who demand quality without compromise.',
+    'about-p2':'Our commitment to customer satisfaction drives everything &mdash; from the first CAD drawing to the final inspection. Whether it\u2019s a single prototype or a production run, every part gets the same attention to detail.',
+    // Services
+    'svc-label':'In Detail','svc-title':'Our Services','svc-sub':'A closer look at what Laser Craft brings to every project.',
+    'svc1-tag':'Service 01','svc1-title':'Parts &amp; Metal Forming',
+    'svc1-p1':'Laser Craft forms parts from various types of steel and aluminum &mdash; high strength or low. Our presses range from 20 tons to 600 tons, with full CNC press brake capability.',
+    'svc1-p2':'Whether you have one piece or a low-volume production run, we look after every detail to ensure a quality part the first time, every time.',
+    'svc1-spec1':'20-ton to 600-ton press range','svc1-spec2':'CNC press brake capability','svc1-spec3':'Steel &amp; aluminum forming',
+    'svc2-tag':'Service 02','svc2-title':'CNC Machining &amp; Laser Cutting',
+    'svc2-p1':'Our laser department runs three CNC laser machines &mdash; two 5-axis and one 3-axis cutting system. We cut dies from steel, aluminum, and Kirksite material with tolerances that don\u2019t leave room for doubt.',
+    'svc2-spec1':'Three CNC laser machines','svc2-spec2':'5-axis &amp; 3-axis cutting','svc2-spec3':'Steel, aluminum &amp; Kirksite',
+    'svc3-tag':'Service 03','svc3-title':'CAD / CMM / Inspection',
+    'svc3-p1':'We have the tools to bring your design to life. Whether it\u2019s a fixture, stamped part, or assembly, our CAD department and inspection team deliver. We recover data in virtually any format.',
+    'svc3-spec1':'CATIA V5 &amp; Unigraphics','svc3-spec2':'AutoCAD &amp; Mastercam','svc3-spec3':'Full CMM dimensional inspection',
+    'svc4-tag':'Service 04','svc4-title':'Robotic Welding &amp; Assembly',
+    'svc4-p1':'Laser Craft doesn\u2019t just stamp and cut &mdash; we assemble. Robotic welding handles seats and frame parts, plus nut and stud installation. Every assembly goes through our inspection department to meet customer specifications.',
+    'svc4-spec1':'Robotic MIG/TIG welding','svc4-spec2':'Nut &amp; stud installation','svc4-spec3':'100% quality inspection',
+    // ISO
+    'iso-text':'Latest Revision &mdash; Quality Management System Certified',
+    // Contact
+    'contact-label':'Get in Touch','contact-title':'Request a Quote',
+    'contact-sub':'Tell us about your project and we\u2019ll get back to you promptly.',
+    'contact-h3':'Let\u2019s Build Something',
+    'contact-p':'Whether you need a single prototype or a full production run, Laser Craft has the equipment, experience, and commitment to quality to deliver. Reach out and let\u2019s discuss your project.',
+    'form-submit':'Submit Quote Request',
+    // Footer
+    'footer-text':'Precision metal fabrication, laser cutting, CNC machining &amp; robotic welding from Orion Township, Michigan. ISO 9001 certified since 1995.'
+  },
+  premium: {
+    'nav-cap':'Solutions','nav-about':'Heritage','nav-services':'Expertise','nav-contact':'Inquire',
+    'hero-sub':'Where engineering excellence meets uncompromising quality. Orion Township\u2019s premier metal fabrication house.',
+    'hero-cta':'Start a Conversation','hero-cta2':'Explore Our Solutions',
+    'stat-years':'Years of Mastery','stat-press':'Tonnage at Your Command','stat-laser':'Precision Laser Systems','stat-axis':'Axis Articulation',
+    'cap-label':'Our Craft','cap-title':'Engineered Solutions',
+    'cap-sub':'An integrated fabrication atelier delivering end-to-end precision &mdash; concept to completion.',
+    'cap1-title':'Precision Forming','cap1-text':'From delicate aluminum profiles to high-strength structural steel, our forming division commands presses up to 600 tons. Every bend is a statement of capability.',
+    'cap2-title':'Laser &amp; CNC Excellence','cap2-text':'A trio of CNC laser systems &mdash; including dual 5-axis platforms &mdash; deliver the kind of cutting accuracy that separates good enough from exceptional.',
+    'cap3-title':'Digital Engineering &amp; QA','cap3-text':'CATIA V5, Unigraphics, AutoCAD, Mastercam &mdash; we speak every CAD language. Our CMM inspection ensures every dimension meets specification, every time.',
+    'cap4-title':'Automated Assembly','cap4-text':'Robotic welding cells and precision assembly stations transform components into finished products. Quality isn\u2019t inspected in &mdash; it\u2019s built in.',
+    'about-label':'Our Heritage','about-title':'Three Decades of Quiet Excellence',
+    'about-p1':'Since 1995, Laser Craft has operated on a simple principle: the work speaks for itself. From our facility in Orion Township, we\u2019ve served the most demanding clients in automotive, industrial, and commercial manufacturing.',
+    'about-p2':'We don\u2019t cut corners, we cut steel. Every project &mdash; from a single prototype to a production campaign &mdash; receives the full attention of our engineering and quality teams.',
+    'svc-label':'Deep Expertise','svc-title':'Service Portfolio','svc-sub':'The capabilities behind the reputation.',
+    'svc1-tag':'Forming Division','svc1-title':'Precision Metal Forming',
+    'svc1-p1':'Our forming capabilities span the full spectrum &mdash; 20-ton precision work to 600-ton high-force operations. CNC press brakes ensure repeatable accuracy across every production run.',
+    'svc1-p2':'One piece or one thousand. The standard never changes.',
+    'svc1-spec1':'600-ton maximum forming capacity','svc1-spec2':'CNC-controlled press brakes','svc1-spec3':'Multi-alloy material expertise',
+    'svc2-tag':'Laser Division','svc2-title':'CNC Laser &amp; Machining',
+    'svc2-p1':'Three CNC laser platforms including dual 5-axis systems. We cut dies and components from steel, aluminum, and Kirksite to tolerances that engineers appreciate and competitors envy.',
+    'svc2-spec1':'Dual 5-axis laser systems','svc2-spec2':'Single 3-axis cutting platform','svc2-spec3':'Multi-material capability',
+    'svc3-tag':'Engineering Division','svc3-title':'CAD, CMM &amp; Quality Assurance',
+    'svc3-p1':'Our engineering team recovers and works with data in every major format. Full CMM inspection guarantees that what we design is exactly what we deliver.',
+    'svc3-spec1':'CATIA V5, NX, AutoCAD, Mastercam','svc3-spec2':'Multi-format data recovery','svc3-spec3':'CMM verification to print',
+    'svc4-tag':'Assembly Division','svc4-title':'Robotic Welding &amp; Assembly',
+    'svc4-p1':'From seat frames to structural assemblies, our robotic welding cells and precision fastening stations deliver finished products that pass inspection the first time &mdash; because they were built to.',
+    'svc4-spec1':'Robotic welding automation','svc4-spec2':'Precision fastener installation','svc4-spec3':'First-pass quality assurance',
+    'iso-text':'Latest Revision &mdash; Your assurance of world-class quality systems',
+    'contact-label':'Begin a Partnership','contact-title':'Start a Conversation',
+    'contact-sub':'Tell us about your requirements. We\u2019ll tell you how we exceed them.',
+    'contact-h3':'Your Next Build Starts Here',
+    'contact-p':'Whether you\u2019re sourcing a critical prototype or scaling to volume production, Laser Craft brings 30 years of precision fabrication expertise to your project. Let\u2019s discuss the details.',
+    'form-submit':'Initiate Inquiry',
+    'footer-text':'Premier metal fabrication from Orion Township, Michigan. Three decades of engineering excellence. ISO 9001 certified.'
+  },
+  conversational: {
+    'nav-cap':'What We Do','nav-about':'Who We Are','nav-services':'How We Help','nav-contact':'Talk to Us',
+    'hero-sub':'We cut, form, weld, and build metal parts. Been doing it since \u201995. Come see what we can do for you.',
+    'hero-cta':'Get a Quote','hero-cta2':'See What We Do',
+    'stat-years':'Years in the Game','stat-press':'Tons of Force','stat-laser':'Laser Machines','stat-axis':'Axes of Freedom',
+    'cap-label':'Here\u2019s What We Do','cap-title':'Our Capabilities',
+    'cap-sub':'Everything you need under one roof. No runaround, no middlemen.',
+    'cap1-title':'Metal Forming','cap1-text':'Need something bent, pressed, or formed? We\u2019ve got presses from 20 tons all the way up to 600. Steel, aluminum &mdash; you name it, we shape it.',
+    'cap2-title':'Laser Cutting &amp; CNC','cap2-text':'Three laser machines, two of them 5-axis. We cut steel, aluminum, and Kirksite dies with the kind of precision that makes engineers happy.',
+    'cap3-title':'CAD &amp; Inspection','cap3-text':'We work with CATIA, Unigraphics, AutoCAD, Mastercam &mdash; bring us your files in whatever format. Our CMM makes sure everything\u2019s spot-on.',
+    'cap4-title':'Welding &amp; Assembly','cap4-text':'Robotic welding, nut and stud installation, full assembly &mdash; we don\u2019t just make parts, we put them together. And every one gets inspected.',
+    'about-label':'A Little About Us','about-title':'30+ Years and Still Going Strong',
+    'about-p1':'We started in 1995 right here in Orion Township. Since then, we\u2019ve grown into a full-service shop that handles everything from laser cutting to final assembly. Our customers stick with us because we deliver.',
+    'about-p2':'Whether it\u2019s one piece or a thousand, you get the same attention to detail. That\u2019s not a slogan &mdash; it\u2019s how we actually work.',
+    'svc-label':'The Details','svc-title':'What We Bring to the Table','svc-sub':'Here\u2019s a closer look at each service we offer.',
+    'svc1-tag':'Forming','svc1-title':'Parts &amp; Metal Forming',
+    'svc1-p1':'We form steel and aluminum &mdash; high strength, low strength, whatever you need. Our presses go from 20 tons to 600 tons, and our CNC press brake handles the precision stuff.',
+    'svc1-p2':'Got one piece? We\u2019ll treat it like it\u2019s a million. Quality doesn\u2019t change with volume.',
+    'svc1-spec1':'Presses up to 600 tons','svc1-spec2':'CNC press brake for precision','svc1-spec3':'Steel and aluminum, any grade',
+    'svc2-tag':'Cutting','svc2-title':'Laser Cutting &amp; CNC Machining',
+    'svc2-p1':'We run three CNC lasers &mdash; two 5-axis machines and one 3-axis. Steel, aluminum, Kirksite &mdash; if it needs cutting, we\u2019ve got you covered.',
+    'svc2-spec1':'3 CNC laser machines','svc2-spec2':'5-axis and 3-axis options','svc2-spec3':'Cuts steel, aluminum, Kirksite',
+    'svc3-tag':'Design &amp; QC','svc3-title':'CAD, CMM &amp; Inspection',
+    'svc3-p1':'We can work with pretty much any file format &mdash; CATIA, UG, AutoCAD, Mastercam. And our CMM inspection means you don\u2019t have to wonder if the part\u2019s right. It is.',
+    'svc3-spec1':'All major CAD platforms','svc3-spec2':'We\u2019ll work with your file format','svc3-spec3':'CMM inspection on everything',
+    'svc4-tag':'Assembly','svc4-title':'Welding &amp; Assembly',
+    'svc4-p1':'We don\u2019t just cut metal and call it a day. We\u2019ve got robotic welding for seats and frames, nut and stud installation, full assembly. And every piece gets inspected before it ships.',
+    'svc4-spec1':'Robotic welding for consistency','svc4-spec2':'Nuts, studs, full fastening','svc4-spec3':'Every assembly gets inspected',
+    'iso-text':'We\u2019re ISO 9001 certified &mdash; latest revision. Quality systems you can count on.',
+    'contact-label':'Let\u2019s Talk','contact-title':'Get a Quote',
+    'contact-sub':'Tell us what you need and we\u2019ll get back to you fast.',
+    'contact-h3':'Ready When You Are',
+    'contact-p':'One prototype or a full run &mdash; doesn\u2019t matter. We\u2019ve got the equipment, the experience, and the people to get it done right. Drop us a line.',
+    'form-submit':'Send It Over',
+    'footer-text':'Metal fab, laser cutting, welding, and assembly out of Orion Township, MI. ISO 9001 certified since \u201995.'
+  },
+  technical: {
+    'nav-cap':'Capabilities','nav-about':'Facility','nav-services':'Processes','nav-contact':'RFQ',
+    'hero-sub':'ISO 9001 certified job shop. Laser cutting (5-axis/3-axis), CNC machining, 20&ndash;600T forming, robotic welding &amp; assembly. Orion Twp., MI.',
+    'hero-cta':'Submit RFQ','hero-cta2':'Technical Capabilities',
+    'stat-years':'Years Operational','stat-press':'Max Tonnage (forming)','stat-laser':'CNC Laser Platforms','stat-axis':'Max Cutting Axes',
+    'cap-label':'Process Overview','cap-title':'Technical Capabilities',
+    'cap-sub':'Integrated fabrication cell: forming, cutting, machining, welding, assembly, and QC under single-facility control.',
+    'cap1-title':'Forming (20&ndash;600T)',
+    'cap1-text':'Mechanical and hydraulic press range: 20T&ndash;600T. CNC press brake for precision air bending and bottoming. Materials: mild steel, HSLA, 6061/5052 aluminum, stainless.',
+    'cap2-title':'CNC Laser / Machining',
+    'cap2-text':'3x CNC laser cutting systems: 2x 5-axis (trim &amp; pierce), 1x 3-axis (flat blank). Die materials: tool steel, aluminum, Kirksite. Tolerances: &plusmn;0.005&Prime; typical.',
+    'cap3-title':'CAD/CAM &amp; CMM',
+    'cap3-text':'Software: CATIA V5, Siemens NX (Unigraphics), AutoCAD, Mastercam. CMM inspection capability for GD&amp;T validation. Native and neutral (STEP/IGES) format support.',
+    'cap4-title':'Robotic Weld &amp; Assembly',
+    'cap4-text':'MIG/TIG robotic welding cells for structural and cosmetic welds. Fastener installation: projection weld nuts, clinch studs, PEM inserts. 100% in-process inspection.',
+    'about-label':'Facility Profile','about-title':'Operational Since 1995',
+    'about-p1':'Single-site manufacturing facility in Orion Township, MI (Oakland County). Full-service metal fabrication supporting automotive OEM, Tier 1/Tier 2 suppliers, and industrial/commercial sectors. ISO 9001:2015 QMS.',
+    'about-p2':'Process flow: RFQ &rarr; CAD/CAM programming &rarr; laser cutting/forming &rarr; welding/assembly &rarr; CMM inspection &rarr; ship. Single-piece and low-volume production capability.',
+    'svc-label':'Process Detail','svc-title':'Detailed Process Specifications','svc-sub':'Technical specifications for each manufacturing process.',
+    'svc1-tag':'Process 01','svc1-title':'Forming Operations',
+    'svc1-p1':'Press capacity: 20T, 60T, 150T, 400T, 600T. CNC press brake: multi-axis back gauge, programmable bend sequences. Forming materials: CR/HR steel, HSLA (50 ksi+), aluminum alloys.',
+    'svc1-p2':'Prototype and low-volume capability. First-article inspection (FAI) per customer requirements.',
+    'svc1-spec1':'20T&ndash;600T press range','svc1-spec2':'CNC press brake (programmable)','svc1-spec3':'CR/HR/HSLA/aluminum alloys',
+    'svc2-tag':'Process 02','svc2-title':'CNC Laser &amp; Machining',
+    'svc2-p1':'Laser cutting systems: 2x 5-axis CO2/fiber laser (trim, pierce, notch), 1x 3-axis flat laser (blanking, profiling). Die cutting: tool steel, aluminum, Kirksite. Post-processing: deburr, tap, countersink.',
+    'svc2-spec1':'2x 5-axis + 1x 3-axis laser','svc2-spec2':'&plusmn;0.005&Prime; typical tolerance','svc2-spec3':'Tool steel / aluminum / Kirksite',
+    'svc3-tag':'Process 03','svc3-title':'CAD/CAM &amp; CMM Inspection',
+    'svc3-p1':'Full reverse engineering and data translation capability. Native imports: CATProduct, .prt (NX), .dwg/.dxf (AutoCAD), .mcam (Mastercam). CMM: touch-probe and scanning, GD&amp;T per ASME Y14.5.',
+    'svc3-spec1':'CATIA V5 / NX / AutoCAD / Mastercam','svc3-spec2':'STEP / IGES / native format','svc3-spec3':'CMM per ASME Y14.5 GD&amp;T',
+    'svc4-tag':'Process 04','svc4-title':'Robotic Welding &amp; Assembly',
+    'svc4-p1':'Robotic MIG/TIG welding cells with fixture tooling for repeatable joint quality. Assembly operations: projection weld nuts, clinch studs, PEM inserts, manual sub-assembly. 100% dimensional and visual inspection per control plan.',
+    'svc4-spec1':'MIG/TIG robotic welding','svc4-spec2':'Projection weld / clinch / PEM','svc4-spec3':'Control plan inspection (100%)',
+    'iso-text':'ISO 9001:2015 &mdash; Quality Management System, current certification',
+    'contact-label':'Request for Quote','contact-title':'Submit RFQ',
+    'contact-sub':'Provide project specifications for rapid quoting. Include materials, tolerances, and volume.',
+    'contact-h3':'Engineering Support Available',
+    'contact-p':'Submit your RFQ with drawings (PDF/native), material specifications, annual volume estimates, and required tolerances. Our engineering team will review and respond within 24&ndash;48 hours.',
+    'form-submit':'Submit RFQ',
+    'footer-text':'ISO 9001:2015 certified metal fabrication. Laser cutting, CNC machining, forming (20&ndash;600T), robotic welding, assembly. Orion Township, MI.'
+  }
+};
+
+/* ========== COPY VOICE SWITCHER ========== */
+let currentVoice = localStorage.getItem('lc-voice') || 'industrial';
+const copyDots = document.querySelectorAll('.copy-dot');
+const copySwaps = document.querySelectorAll('.copy-swap');
+
+function applyVoice(voice, animate) {
+  const data = copyDB[voice];
+  if (!data) return;
+  currentVoice = voice;
+  localStorage.setItem('lc-voice', voice);
+
+  if (animate) {
+    copySwaps.forEach(el => el.classList.add('fading'));
+    setTimeout(() => {
+      copySwaps.forEach(el => {
+        const key = el.dataset.key;
+        if (data[key]) el.innerHTML = data[key];
+        el.classList.remove('fading');
+      });
+    }, 300);
+  } else {
+    copySwaps.forEach(el => {
+      const key = el.dataset.key;
+      if (data[key]) el.innerHTML = data[key];
+    });
+  }
+
+  copyDots.forEach(d => {
+    d.classList.toggle('active', d.dataset.voice === voice);
+    d.setAttribute('aria-checked', d.dataset.voice === voice);
+  });
+}
+
+copyDots.forEach(dot => {
+  dot.addEventListener('click', () => applyVoice(dot.dataset.voice, true));
+  dot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dot.click(); } });
+});
+
+// Apply saved voice on load
+if (currentVoice !== 'industrial') applyVoice(currentVoice, false);
+
 /* ========== LOADER ========== */
-window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('loader').classList.add('hidden')},1200)});
+window.addEventListener('load', () => { setTimeout(() => { document.getElementById('loader').classList.add('hidden') }, 1200) });
 
 /* ========== SCROLL PROGRESS ========== */
-const scrollProgress=document.getElementById('scroll-progress');
-window.addEventListener('scroll',()=>{const h=document.documentElement;const pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;scrollProgress.style.width=pct+'%'},{passive:true});
+const scrollProgress = document.getElementById('scroll-progress');
+window.addEventListener('scroll', () => { const h = document.documentElement; const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100; scrollProgress.style.width = pct + '%' }, { passive: true });
 
 /* ========== CURSOR GLOW ========== */
-const glow=document.getElementById('cursor-glow');
-let mouseX=0,mouseY=0;
-document.addEventListener('mousemove',e=>{mouseX=e.clientX;mouseY=e.clientY;glow.style.left=(mouseX-300)+'px';glow.style.top=(mouseY-300)+'px';glow.style.opacity='1'});
-document.addEventListener('mouseleave',()=>{glow.style.opacity='0'});
+const glow = document.getElementById('cursor-glow');
+let mouseX = 0, mouseY = 0;
+document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; glow.style.left = (mouseX - 300) + 'px'; glow.style.top = (mouseY - 300) + 'px'; glow.style.opacity = '1' });
+document.addEventListener('mouseleave', () => { glow.style.opacity = '0' });
 
 /* ========== PARTICLES ========== */
-const canvas=document.getElementById('particles');
-const ctx=canvas.getContext('2d');
-let particles=[];
-let igniteMode=false;
-let igniteTimer=null;
-const NORMAL_COUNT=65;
-const IGNITE_COUNT=200;
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let igniteMode = false;
+const NORMAL_COUNT = 65;
+const IGNITE_COUNT = 200;
 
-function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
+function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight }
 resizeCanvas();
-window.addEventListener('resize',resizeCanvas);
+window.addEventListener('resize', resizeCanvas);
 
-function getParticleColor(){
-  const s=getComputedStyle(document.documentElement);
-  return s.getPropertyValue('--particle-color').trim()||'232,130,12'
+function getParticleColor() {
+  const s = getComputedStyle(document.documentElement);
+  return s.getPropertyValue('--particle-color').trim() || '232,130,12'
 }
 
-class Particle{
-  constructor(burst){
-    this.reset(burst);
-  }
-  reset(burst){
-    if(burst){
-      this.x=window.innerWidth/2+(Math.random()-0.5)*100;
-      this.y=window.innerHeight/2+(Math.random()-0.5)*100;
-      this.vx=(Math.random()-0.5)*6;
-      this.vy=(Math.random()-0.5)*6;
-      this.size=Math.random()*3+1;
-      this.life=Math.random()*60+60;
-    }else{
-      this.x=Math.random()*canvas.width;
-      this.y=Math.random()*canvas.height;
-      this.vx=(Math.random()-0.5)*0.8;
-      this.vy=(Math.random()-0.5)*0.8;
-      this.size=Math.random()*2+0.5;
-      this.life=Infinity;
+class Particle {
+  constructor(burst) { this.reset(burst) }
+  reset(burst) {
+    if (burst) {
+      this.x = window.innerWidth / 2 + (Math.random() - 0.5) * 100;
+      this.y = window.innerHeight / 2 + (Math.random() - 0.5) * 100;
+      this.vx = (Math.random() - 0.5) * 6;
+      this.vy = (Math.random() - 0.5) * 6;
+      this.size = Math.random() * 3 + 1;
+      this.life = Math.random() * 120 + 120;
+    } else {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.vx = (Math.random() - 0.5) * 0.8;
+      this.vy = (Math.random() - 0.5) * 0.8;
+      this.size = Math.random() * 2 + 0.5;
+      this.life = Infinity;
     }
-    this.baseVx=this.vx;this.baseVy=this.vy;
+    this.baseVx = this.vx; this.baseVy = this.vy;
   }
-  update(){
-    const dx=this.x-mouseX;
-    const dy=this.y-mouseY;
-    const dist=Math.sqrt(dx*dx+dy*dy);
-    const repulse=igniteMode?160:100;
-    if(dist<repulse&&dist>0){
-      const force=(repulse-dist)/repulse;
-      const angle=Math.atan2(dy,dx);
-      this.vx+=Math.cos(angle)*force*(igniteMode?3:1.5);
-      this.vy+=Math.sin(angle)*force*(igniteMode?3:1.5);
+  update() {
+    const dx = this.x - mouseX;
+    const dy = this.y - mouseY;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    const repulse = igniteMode ? 160 : 100;
+    if (dist < repulse && dist > 0) {
+      const force = (repulse - dist) / repulse;
+      const angle = Math.atan2(dy, dx);
+      this.vx += Math.cos(angle) * force * (igniteMode ? 3 : 1.5);
+      this.vy += Math.sin(angle) * force * (igniteMode ? 3 : 1.5);
     }
-    this.vx+=(this.baseVx-this.vx)*0.02;
-    this.vy+=(this.baseVy-this.vy)*0.02;
-    this.x+=this.vx;this.y+=this.vy;
-    if(this.life!==Infinity){this.life--;if(this.life<=0)return false}
-    if(this.x<0)this.x=canvas.width;if(this.x>canvas.width)this.x=0;
-    if(this.y<0)this.y=canvas.height;if(this.y>canvas.height)this.y=0;
+    this.vx += (this.baseVx - this.vx) * 0.02;
+    this.vy += (this.baseVy - this.vy) * 0.02;
+    this.x += this.vx; this.y += this.vy;
+    if (this.life !== Infinity) { this.life--; if (this.life <= 0) return false }
+    if (this.x < 0) this.x = canvas.width; if (this.x > canvas.width) this.x = 0;
+    if (this.y < 0) this.y = canvas.height; if (this.y > canvas.height) this.y = 0;
     return true;
   }
-  draw(color){
-    const alpha=this.life===Infinity?0.6:Math.min(this.life/60,0.8);
-    ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
-    ctx.fillStyle=`rgba(${color},${alpha})`;ctx.fill();
+  draw(color) {
+    const alpha = this.life === Infinity ? 0.6 : Math.min(this.life / 60, 0.8);
+    ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${color},${alpha})`; ctx.fill();
   }
 }
 
-function initParticles(){
-  particles=[];
-  for(let i=0;i<NORMAL_COUNT;i++)particles.push(new Particle(false));
-}
+function initParticles() { particles = []; for (let i = 0; i < NORMAL_COUNT; i++) particles.push(new Particle(false)) }
 initParticles();
 
-function animateParticles(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  const color=getParticleColor();
-  particles=particles.filter(p=>p.update());
-  // Connection lines
-  const maxDist=igniteMode?150:120;
-  for(let i=0;i<particles.length;i++){
-    for(let j=i+1;j<particles.length;j++){
-      const dx=particles[i].x-particles[j].x;
-      const dy=particles[i].y-particles[j].y;
-      const dist=Math.sqrt(dx*dx+dy*dy);
-      if(dist<maxDist){
-        const alpha=(1-dist/maxDist)*(igniteMode?0.4:0.2);
-        ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);
-        ctx.lineTo(particles[j].x,particles[j].y);
-        ctx.strokeStyle=`rgba(${color},${alpha})`;ctx.lineWidth=0.6;ctx.stroke();
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const color = getParticleColor();
+  particles = particles.filter(p => p.update());
+  const maxDist = igniteMode ? 150 : 120;
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < maxDist) {
+        const alpha = (1 - dist / maxDist) * (igniteMode ? 0.4 : 0.2);
+        ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(${color},${alpha})`; ctx.lineWidth = 0.6; ctx.stroke();
       }
     }
     particles[i].draw(color);
+  }
+  // In ignite mode, maintain particle count
+  if (igniteMode && particles.length < IGNITE_COUNT) {
+    for (let i = 0; i < 3; i++) particles.push(new Particle(true));
   }
   requestAnimationFrame(animateParticles);
 }
 animateParticles();
 
-/* ========== IGNITE ========== */
-const igniteBtn=document.getElementById('igniteBtn');
-igniteBtn.addEventListener('click',()=>{
-  igniteBtn.classList.add('active');
-  setTimeout(()=>igniteBtn.classList.remove('active'),500);
-  
+/* ========== IGNITE TOGGLE ========== */
+const igniteToggle = document.querySelector('.ignite-toggle');
+const igniteBtn = igniteToggle.querySelector('.ignite-toggle-btn');
+
+function fireSparkBurst() {
+  const color = getParticleColor();
   // Flash
-  const flash=document.createElement('div');
-  flash.className='ignite-flash';
+  const flash = document.createElement('div');
+  flash.className = 'ignite-flash';
   document.body.appendChild(flash);
-  setTimeout(()=>flash.remove(),800);
-
-  // Spark burst
-  for(let i=0;i<40;i++){
-    const spark=document.createElement('div');
-    spark.className='spark';
-    const color=getParticleColor();
-    spark.style.background=`rgba(${color},1)`;
-    spark.style.left=window.innerWidth/2+'px';
-    spark.style.top=window.innerHeight/2+'px';
-    spark.style.setProperty('--sx',(Math.random()-0.5)*600+'px');
-    spark.style.setProperty('--sy',(Math.random()-0.5)*600+'px');
-    spark.style.width=Math.random()*5+2+'px';
-    spark.style.height=spark.style.width;
+  setTimeout(() => flash.remove(), 800);
+  // Sparks
+  for (let i = 0; i < 40; i++) {
+    const spark = document.createElement('div');
+    spark.className = 'spark';
+    spark.style.background = `rgba(${color},1)`;
+    spark.style.left = window.innerWidth / 2 + 'px';
+    spark.style.top = window.innerHeight / 2 + 'px';
+    spark.style.setProperty('--sx', (Math.random() - 0.5) * 600 + 'px');
+    spark.style.setProperty('--sy', (Math.random() - 0.5) * 600 + 'px');
+    spark.style.width = Math.random() * 5 + 2 + 'px';
+    spark.style.height = spark.style.width;
     document.body.appendChild(spark);
-    setTimeout(()=>spark.remove(),1200);
+    setTimeout(() => spark.remove(), 1200);
   }
+}
 
-  // Boost particles
-  igniteMode=true;
-  for(let i=0;i<IGNITE_COUNT-particles.length;i++){
-    particles.push(new Particle(true));
+igniteToggle.addEventListener('click', () => {
+  igniteMode = !igniteMode;
+  igniteToggle.classList.toggle('active', igniteMode);
+  igniteToggle.setAttribute('aria-checked', igniteMode);
+  document.body.classList.toggle('ignite-active', igniteMode);
+
+  if (igniteMode) {
+    fireSparkBurst();
+    // Flood particles
+    for (let i = particles.length; i < IGNITE_COUNT; i++) particles.push(new Particle(true));
   }
-  clearTimeout(igniteTimer);
-  igniteTimer=setTimeout(()=>{
-    igniteMode=false;
-  },4000);
 });
+igniteToggle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); igniteToggle.click() } });
 
 /* ========== MAGNETIC BUTTONS ========== */
-document.querySelectorAll('.btn').forEach(btn=>{
-  btn.addEventListener('mousemove',e=>{
-    const rect=btn.getBoundingClientRect();
-    const x=e.clientX-rect.left-rect.width/2;
-    const y=e.clientY-rect.top-rect.height/2;
-    btn.style.transform=`translate(${x*0.15}px,${y*0.15}px)`;
+document.querySelectorAll('.btn').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const rect = btn.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    btn.style.transform = `translate(${x * 0.15}px,${y * 0.15}px)`;
   });
-  btn.addEventListener('mouseleave',()=>{btn.style.transform=''});
-  btn.addEventListener('click',e=>{
-    const ripple=document.createElement('span');
-    ripple.className='ripple';
-    const rect=btn.getBoundingClientRect();
-    ripple.style.left=(e.clientX-rect.left)+'px';
-    ripple.style.top=(e.clientY-rect.top)+'px';
+  btn.addEventListener('mouseleave', () => { btn.style.transform = '' });
+  btn.addEventListener('click', e => {
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    const rect = btn.getBoundingClientRect();
+    ripple.style.left = (e.clientX - rect.left) + 'px';
+    ripple.style.top = (e.clientY - rect.top) + 'px';
     btn.appendChild(ripple);
-    setTimeout(()=>ripple.remove(),600);
+    setTimeout(() => ripple.remove(), 600);
   });
 });
 
 /* ========== CARD PARALLAX TILT ========== */
-document.querySelectorAll('.cap-card').forEach(card=>{
-  card.addEventListener('mousemove',e=>{
-    const rect=card.getBoundingClientRect();
-    const x=(e.clientX-rect.left)/rect.width-0.5;
-    const y=(e.clientY-rect.top)/rect.height-0.5;
-    card.style.transform=`translateY(-6px) perspective(1000px) rotateX(${-y*6}deg) rotateY(${x*6}deg)`;
+document.querySelectorAll('.cap-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `translateY(-6px) perspective(1000px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg)`;
   });
-  card.addEventListener('mouseleave',()=>{card.style.transform=''});
+  card.addEventListener('mouseleave', () => { card.style.transform = '' });
 });
 
 /* ========== NAV SCROLL ========== */
-const nav=document.querySelector('.nav');
-const heroSection=document.querySelector('.hero');
-const navObserver=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    nav.classList.toggle('scrolled',!entry.isIntersecting);
-  });
-},{threshold:0.1});
+const nav = document.querySelector('.nav');
+const heroSection = document.querySelector('.hero');
+const navObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => { nav.classList.toggle('scrolled', !entry.isIntersecting) });
+}, { threshold: 0.1 });
 navObserver.observe(heroSection);
 
 /* ========== MOBILE MENU ========== */
-const hamburger=document.querySelector('.hamburger');
-const mobileMenu=document.querySelector('.mobile-menu');
-hamburger.addEventListener('click',()=>{
-  const open=mobileMenu.classList.toggle('open');
+const hamburger = document.querySelector('.hamburger');
+const mobileMenu = document.querySelector('.mobile-menu');
+hamburger.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
   hamburger.classList.toggle('active');
-  hamburger.setAttribute('aria-expanded',open);
-  document.body.style.overflow=open?'hidden':'';
+  hamburger.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
 });
-mobileMenu.querySelectorAll('a').forEach(a=>{
-  a.addEventListener('click',()=>{
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
     mobileMenu.classList.remove('open');
     hamburger.classList.remove('active');
-    hamburger.setAttribute('aria-expanded','false');
-    document.body.style.overflow='';
+    hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
   });
 });
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&mobileMenu.classList.contains('open')){
-    mobileMenu.classList.remove('open');hamburger.classList.remove('active');
-    hamburger.setAttribute('aria-expanded','false');document.body.style.overflow='';
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+    mobileMenu.classList.remove('open'); hamburger.classList.remove('active');
+    hamburger.setAttribute('aria-expanded', 'false'); document.body.style.overflow = '';
   }
 });
 
 /* ========== SCROLL REVEAL ========== */
-const revealElements=document.querySelectorAll('.reveal');
-const revealObserver=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target) }
   });
-},{threshold:0.1,rootMargin:'0px 0px -60px 0px'});
-revealElements.forEach(el=>revealObserver.observe(el));
-// Fallback
-function revealFallback(){
-  revealElements.forEach(el=>{
-    const rect=el.getBoundingClientRect();
-    if(rect.top<window.innerHeight-60)el.classList.add('visible');
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+revealElements.forEach(el => revealObserver.observe(el));
+function revealFallback() {
+  revealElements.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 60) el.classList.add('visible');
   });
 }
-window.addEventListener('scroll',revealFallback,{passive:true});
+window.addEventListener('scroll', revealFallback, { passive: true });
 
 /* ========== COUNTER ANIMATION ========== */
-const counters=document.querySelectorAll('.stat-number');
-const counterObserver=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      const el=entry.target;
-      const target=parseInt(el.dataset.target);
-      const suffix=el.dataset.suffix||'';
-      let current=0;
-      const duration=2000;
-      const step=target/(duration/16);
-      function tick(){
-        current+=step;
-        if(current>=target){el.textContent=target+suffix;return}
-        el.textContent=Math.floor(current)+suffix;
+const counters = document.querySelectorAll('.stat-number');
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      let current = 0;
+      const duration = 2000;
+      const step = target / (duration / 16);
+      function tick() {
+        current += step;
+        if (current >= target) { el.textContent = target + suffix; return }
+        el.textContent = Math.floor(current) + suffix;
         requestAnimationFrame(tick);
       }
       tick();
       counterObserver.unobserve(el);
     }
   });
-},{threshold:0.5});
-counters.forEach(c=>counterObserver.observe(c));
+}, { threshold: 0.5 });
+counters.forEach(c => counterObserver.observe(c));
 
 /* ========== THEME SWITCHER ========== */
-const themeDots=document.querySelectorAll('.theme-dot');
-const savedTheme=localStorage.getItem('lc-theme')||'forge';
-document.documentElement.setAttribute('data-theme',savedTheme);
-themeDots.forEach(dot=>{
-  dot.classList.toggle('active',dot.dataset.theme===savedTheme);
-  dot.setAttribute('aria-checked',dot.dataset.theme===savedTheme);
-  dot.addEventListener('click',()=>{
-    const theme=dot.dataset.theme;
-    document.documentElement.setAttribute('data-theme',theme);
-    localStorage.setItem('lc-theme',theme);
-    themeDots.forEach(d=>{d.classList.remove('active');d.setAttribute('aria-checked','false')});
-    dot.classList.add('active');dot.setAttribute('aria-checked','true');
-    // Re-init particles with new colors
-    particles.forEach(p=>{p.baseVx=p.vx;p.baseVy=p.vy});
+const themeDots = document.querySelectorAll('.theme-dot');
+const savedTheme = localStorage.getItem('lc-theme') || 'forge';
+document.documentElement.setAttribute('data-theme', savedTheme);
+themeDots.forEach(dot => {
+  dot.classList.toggle('active', dot.dataset.theme === savedTheme);
+  dot.setAttribute('aria-checked', dot.dataset.theme === savedTheme);
+  dot.addEventListener('click', () => {
+    const theme = dot.dataset.theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('lc-theme', theme);
+    themeDots.forEach(d => { d.classList.remove('active'); d.setAttribute('aria-checked', 'false') });
+    dot.classList.add('active'); dot.setAttribute('aria-checked', 'true');
   });
-  dot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();dot.click()}});
+  dot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dot.click() } });
 });
 </script>
 </body>
